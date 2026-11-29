@@ -31,7 +31,7 @@ paa-historia-brasil/
 ├── evaluation-pilot/               # Conjunto de perguntas e gabaritos em português
 ├── results/                        # Resultados experimentais (benchmarks de recuperação e RAGAS)
 ├── docs/                           # Documentação do pipeline (PIPELINE.md), benchmarks e licenças (LICENSES.md)
-├── banco_de_dados_completo.txt     # Link externo para o corpus completo
+├── corpus_completo.txt             # Link externo para o corpus completo
 ├── tests/                          # Testes unitários do motor de busca
 ├── .env.example                    # Modelo de configuração de ambiente
 └── .gitignore
