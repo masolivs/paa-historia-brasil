@@ -1,0 +1,8 @@
+Link de download:
+https://drive.google.com/file/d/1BMIAbtNG3-odOxq-MzHJ_lBPJr_Aj5tv/view?usp=sharing
+
+Resumo do corpus completo:
+- Quantidade de chunks: 7.082.981
+- Volume de texto puro: 9.075.006.885 bytes (~8,45 GiB / ~9,075 GB decimais)
+- Fonte e licença: Wikipédia (Wikimedia) — CC BY-SA 4.0 / GFDL
+- Detalhes de pré-processamento e limitações: docs/PIPELINE.md

@@ -29,7 +29,9 @@ paa-historia-brasil/
 ├── corpus-pilot/                   # Corpus piloto de chunks da Wikipédia (JSONL)
 ├── embeddings-pilot/               # Manifestos, IDs, metadados e relatórios de busca
 ├── evaluation-pilot/               # Conjunto de perguntas e gabaritos em português
-├── docs/                           # Documentação do pipeline, fontes, licenças e slides
+├── results/                        # Resultados experimentais (benchmarks de recuperação e RAGAS)
+├── docs/                           # Documentação do pipeline (PIPELINE.md), benchmarks e licenças (LICENSES.md)
+├── banco_de_dados_completo.txt     # Link externo para o corpus completo
 ├── tests/                          # Testes unitários do motor de busca
 ├── .env.example                    # Modelo de configuração de ambiente
 └── .gitignore
@@ -124,13 +126,15 @@ Acesse **`http://localhost:5173`** no navegador.
 
 ---
 
-## Avaliação com RAGAS (geração dos relatórios)
+## Avaliação com RAGAS e resultados (`results/`)
 
-Antes de rodar a avaliação, certifique-se de ter concluído os **passos 1 a 3** (arquivo `.env` configurado, modelo `qwen2.5:3b` baixado no Ollama e vetores `embeddings-pilot/e5-small/vectors.f32.npy` gerados).
+Os resultados consolidados da bateria experimental do grupo — comparando **E5** e **Word2Vec Average** com **cosseno exato** e **HNSW** em 50 perguntas em português (piloto de 100.000 vetores) — estão armazenados na pasta **`results/`**. Os detalhes de metodologia e limitações constam em [`docs/PIPELINE.md`](docs/PIPELINE.md).
+
+Para reproduzir a avaliação localmente a partir do piloto do repositório, certifique-se de ter concluído os **passos 1 a 3** acima:
 
 ### 1. Gerar o relatório de respostas do piloto
 
-Com o ambiente `.venv-backend` ativo na raiz do repositório, execute o comando abaixo. Informe `--limit 50` para avaliar todas as 50 perguntas do piloto (sem esse parâmetro, o padrão do CLI é rodar apenas 5 perguntas; para um teste rápido, use `--limit 3`):
+Com o ambiente `.venv-backend` ativo na raiz do repositório, informe `--limit 50` para avaliar todas as 50 perguntas (sem esse parâmetro, o padrão do CLI é 5 perguntas; para teste rápido, use `--limit 3`):
 
 ```bash
 python -m paa_rag evaluate \
@@ -172,3 +176,4 @@ python evaluation/evaluate_ragas.py --rag-report evaluation-pilot/rag-pilot-repo
 
 - `evaluation-pilot/rag-pilot-report.json`: perguntas, respostas geradas pela LLM, contextos recuperados, citações e latências.
 - `evaluation-pilot/ragas-report.json`: notas por pergunta e resumo médio (`summary`) das métricas `context_precision`, `context_recall`, `faithfulness`, `answer_relevancy` e `answer_correctness`.
+- `results/`: arquivos de saída das baterias experimentais executadas pelo grupo (recuperação e RAGAS nos 4 métodos comparados).

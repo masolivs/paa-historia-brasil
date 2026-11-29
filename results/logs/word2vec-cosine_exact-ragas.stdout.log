@@ -1,0 +1,7 @@
+{
+  "context_precision": 0.29827777775839354,
+  "context_recall": 0.9333333333333332,
+  "faithfulness": 0.19648526077097506,
+  "answer_relevancy": null,
+  "answer_correctness": 0.6110016301418374
+}

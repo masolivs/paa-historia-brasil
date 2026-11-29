@@ -1,0 +1,26 @@
+{
+  "questions": 50,
+  "k": [
+    1,
+    5,
+    10
+  ],
+  "hnsw": {
+    "latency_ms_mean": 0.23178523872047663,
+    "latency_ms_p95": 0.2853974947356619,
+    "mrr": 0.1318888888888889,
+    "map": 0.1318888888888889,
+    "recall@1_mean": 0.08,
+    "recall@5_mean": 0.2,
+    "recall@10_mean": 0.3
+  },
+  "cosine_exact": {
+    "latency_ms_mean": 1.5452965203439817,
+    "latency_ms_p95": 2.0533790084300563,
+    "mrr": 0.1318888888888889,
+    "map": 0.1318888888888889,
+    "recall@1_mean": 0.08,
+    "recall@5_mean": 0.2,
+    "recall@10_mean": 0.3
+  }
+}
